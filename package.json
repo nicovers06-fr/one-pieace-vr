@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "dev:v2": "npm run dev --workspace v2",
+    "build": "npm run build:root && npm run build:v2",
+    "build:root": "tsc --noEmit && vite build",
+    "build:v2": "npm run build --workspace v2",
+    "postbuild": "node tools/verify-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "casque": "vite --host 0.0.0.0 --mode casque",
     "portable": "node tools/portable.mjs",
-    "test": "node tools/controls.test.mjs"
+    "test": "node tools/controls.test.mjs && npm test --workspace v2"
   },
   "dependencies": {
     "@iwsdk/core": "1.2.0",
@@ -25,5 +29,8 @@
   },
   "overrides": {
     "three": "npm:super-three@0.185.0"
-  }
+  },
+  "workspaces": [
+    "v2"
+  ]
 }

@@ -1,0 +1,24 @@
+{
+  "name": "east-blue-episode-01",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "portable": "node tools/portable.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@iwsdk/core": "1.2.0",
+    "three": "npm:super-three@0.185.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.185.0",
+    "@types/webxr": "^0.5.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}

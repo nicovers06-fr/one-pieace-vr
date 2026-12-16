@@ -1,6 +1,6 @@
 # East Blue · Le passager du tonneau
 
-[**Ouvrir la scène**](https://nicovers06-fr.github.io/one-pieace-vr/) · [Suivre le déploiement](https://github.com/nicovers06-fr/one-pieace-vr/actions/workflows/pages.yml)
+[**Ouvrir la scène**](https://nicovers06-fr.github.io/one-pieace-vr/) · [**Ouvrir la V2**](https://nicovers06-fr.github.io/one-pieace-vr/v2/) · [Suivre le déploiement](https://github.com/nicovers06-fr/one-pieace-vr/actions/workflows/pages.yml)
 
 Une scène IWSDK 1.2.0 créée sur une base vierge, en TypeScript avec Vite et Three.js. Luffy, Koby et Alvida proviennent des trois GLB de l’archive fournie. Les deux bateaux, les aménagements, la chorégraphie et le son ont été créés pour ce projet.
 
@@ -29,9 +29,16 @@ Le son démarre après interaction. Le bouton haut-parleur coupe aussi l’ambia
 
 ## Déploiement sur GitHub Pages
 
-Chaque push sur `main` lance [le workflow Pages](.github/workflows/pages.yml). Il installe les dépendances avec Node.js 24, exécute les tests et la compilation, puis vérifie la présence de la page et compare les trois GLB avec les originaux. Seul le contenu de `dist/` est envoyé à GitHub Pages. Pour relancer la publication, ouvre **Actions → Publication sur GitHub Pages → Run workflow** sur `main`.
+Le [workflow Pages](.github/workflows/pages.yml) s’exécute à chaque push sur `main` ou sur déclenchement manuel. Avec Node.js 24, une seule installation `npm ci` dessert les deux applications grâce aux workspaces npm. Lance `npm test` pour tester les deux versions.
 
-Le dépôt utilise la source **GitHub Actions** dans **Settings → Pages**. Les chemins relatifs configurés dans Vite permettent de charger les fichiers sous `/one-pieace-vr/`. Les sorties de compilation sont générées à la demande et ignorées par Git.
+`npm run build` compile d’abord la scène d’origine, puis la [V2](v2/README.md). À la fin du build, `tools/verify-build.mjs` vérifie les deux pages HTML, leurs scripts, leurs styles et les modèles 3D. GitHub Pages publie tout `dist/` en une fois.
+
+| Version | Développement | Sortie | Adresse sur Pages |
+| --- | --- | --- | --- |
+| Scène d’origine | `npm run dev` | `dist/index.html` | [/one-pieace-vr/](https://nicovers06-fr.github.io/one-pieace-vr/) |
+| V2 · 15 scènes | `npm run dev:v2` | `dist/v2/index.html` | [/one-pieace-vr/v2/](https://nicovers06-fr.github.io/one-pieace-vr/v2/) |
+
+Pour tester les deux pages après compilation, lance `npm run preview` depuis la racine et visite `/` puis `/v2/`. La commande `npm run build:v2` permet aussi de recompiler uniquement la V2 sans effacer la page d’origine.
 
 ## Lancer le projet
 
