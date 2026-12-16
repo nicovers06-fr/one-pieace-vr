@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Export des deux navires</title>
+<h1>Exports GLB</h1>
+<p>Les deux modèles sont exportés en mètres, au repos. Les personnages et la mer sont exclus.</p>
+<button id="duck">Miss Love Duck</button>
+<button id="mary">Lady Mary</button>
+<p id="info" role="status"></p>
+<script type="module">
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+import {createDuck} from '../src/duck.ts'
+import {createMary} from '../src/mary.ts'
+import {createGalley} from '../src/galley.ts'
+const info=document.getElementById('info')
+for(const id of ['duck','mary']){
+ document.getElementById(id).onclick = async ()=>{
+  info.textContent='Export en cours…'
+  try {
+   const ship=id==='duck'?createDuck().group:createMary().add(createGalley())
+   ship.updateMatrixWorld(true)
+   const result=await new GLTFExporter().parseAsync(ship,{binary:true,onlyVisible:true})
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([result],{type:'model/gltf-binary'}))
+   a.download=id==='duck'?'Miss-Love-Duck.glb':'Lady-Mary.glb'
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+   info.textContent='Export terminé.'
+  } catch(e) {info.textContent=String(e); console.error(e)}
+ }
+}
+</script>
+</html>

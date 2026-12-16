@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#102535">
+  <title>Le passager du tonneau · East Blue</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div id="world" aria-label="Scène 3D en caméra libre"></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="rose" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="19.7" stroke-width=".8"/>
+        <path d="M32 1 36 27 63 32 36 37 32 63 28 37 1 32 28 27Z" fill="currentColor" stroke="none"/>
+        <path d="M32 9 32 32 29 28ZM55 32 32 32 36 29ZM32 55V32L35 36ZM9 32H32L28 35Z" fill="#192b3b" stroke="none"/>
+        <path d="M18 18 26 26M38 38 46 46M18 46 26 38M38 26 46 18"/>
+        <circle cx="32" cy="32" r="3" fill="#16293a"/>
+      </symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="13" r="4.3"/></symbol>
+      <symbol id="headset" viewBox="0 0 24 24"><path d="M2 8q0-3 3-3h14q3 0 3 3v8q0 3-3 3h-3l-3-4h-2l-3 4H5q-3 0-3-3Z"/><circle cx="7" cy="11" r="1"/><circle cx="17" cy="11" r="1"/></symbol>
+      <symbol id="enlarge" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6M3 15h6v6"/></symbol>
+      <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Zm14-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Zm14 0 6 6m0-6-6 6"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+      <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    </defs>
+  </svg>
+  <main id="hud">
+    <header>
+      <div id="brand"><svg><use href="#rose"/></svg><div><small>East Blue</small><h1>Le passager du tonneau</h1></div></div>
+      <nav class="glass">
+        <button id="shots" aria-label="Points de vue" aria-expanded="false" aria-controls="locations"><svg><use href="#camera"/></svg><span>Points de vue</span><svg class="chevron"><use href="#arrow"/></svg></button>
+        <button id="vr" aria-label="Entrer en VR" title="Entrer en VR" hidden><svg><use href="#headset"/></svg> VR</button>
+        <button id="helpButton" aria-label="Commandes" title="Commandes"><svg><use href="#help"/></svg></button>
+        <button id="full" aria-label="Plein écran" title="Plein écran"><svg><use href="#enlarge"/></svg></button>
+      </nav>
+      <div id="locations" class="glass pop" hidden><small>Points de vue</small><div id="jump"></div></div>
+      <aside class="glass pop" id="manual" hidden>
+        <button id="exitHelp" aria-label="Fermer"><svg><use href="#close"/></svg></button>
+        <h2>Caméra libre</h2>
+        <section><small>Ordinateur</small>
+          <p>Maintiens le clic et glisse pour regarder autour de toi. Utilise la molette pour avancer ou reculer.</p>
+          <p><b>ZQSD / WASD</b> Se déplacer<br><b>E / F</b> Monter / descendre<br><b>Maj</b> Accélérer<br><b>1 à 7</b> Changer de point de vue<br><b>Espace</b> Lecture / pause<br><b>R</b> Rejouer · <b>H</b> Masquer les commandes</p>
+        </section>
+        <section><small>Écran tactile</small><p>Utilise le joystick à gauche pour te déplacer, les flèches à droite pour la hauteur. Glisse sur le décor pour tourner la tête.</p></section>
+        <section><small>Casque VR · HTTPS</small><p>Stick gauche pour te déplacer, stick droit pour pivoter et changer de hauteur. A pour lire ou mettre en pause, B pour rejouer, X pour changer de vue et Y pour revenir au tonneau.</p></section>
+      </aside>
+    </header>
+    <div id="touch">
+      <div id="pad" aria-label="Joystick"><i></i></div>
+      <div id="vertical">
+        <button id="rise" class="glass" aria-label="Monter"><svg><use href="#arrow"/></svg></button>
+        <button id="sink" class="glass" aria-label="Descendre"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <footer>
+      <div id="controls" class="glass">
+        <button id="toggle" aria-label="Lire la scène" title="Lire la scène"><svg><use href="#play"/></svg></button>
+        <button id="replay" aria-label="Rejouer" title="Rejouer"><svg><use href="#again"/></svg></button>
+        <div id="track"><input type="range" min="0" max="18" step=".01" value="0" aria-label="Position dans la scène" id="seek"></div>
+        <time><span id="seconds">0:00</span><span class="length"> / 0:18</span></time>
+        <button id="audio" aria-label="Couper le son" title="Couper le son"><svg><use href="#sound"/></svg></button>
+      </div>
+    </footer>
+  </main>
+  <button id="clean" class="glass" aria-label="Masquer les commandes" title="Masquer les commandes"><svg><use href="#eye"/></svg></button>
+  <div id="loader"><svg><use href="#rose"/></svg><small>East Blue</small><h2>Le passager du tonneau</h2><p id="status">Chargement des navires…</p></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
